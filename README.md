@@ -13,7 +13,7 @@ common addons.
 
 - Artefacts always visible without a detector.
 - Installer options: "Keep detector tiers" (recommended) or "Detectors find all artefacts"; "No glow light" and
-  "No idle particles".
+  "No idle particles"; patch "KLONDAIK" adds that mod's artefacts to these options.
 - MCM: "Enable mod" (applies immediately) and a debug log.
 - Never changes the game config while the game runs: the options are plain DLTX files, and a small script keeps
   artefacts from any mod visible (a tiny check per artefact every 2 seconds).

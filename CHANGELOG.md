@@ -1,5 +1,16 @@
 # Changelog - Artifact Visibility by Expand
 
+- 1.1.2: new installer option "KLONDAIK" (group "Patches") for the artefact mod KLONDAIK 1.4e: three extra DLTX files
+  (`04`-`06 KLONDAIK ...`) with its 318 artefact sections (108 artefacts, all with glow light and idle particles, 70
+  with a detector rank; 210 container variants with idle particles), installed by FOMOD conditions only next to the
+  matching main option ("No glow light", "No idle particles", "Detectors find all artefacts"). Before, KLONDAIK's
+  artefacts kept their glow, particles and detector tiers with those options; their visibility already worked (the
+  script wraps KLONDAIK's `zz_item_artefact` binder update like Perk-Based Artefacts'). The option is marked
+  recommended when `gamedata\scripts\xml_utils_klondaik.script` is present. Players without KLONDAIK get no extra
+  files and no extra DLTX warnings. `tools/gen_sections.py` got a patch mode (`--patch-name`, `--patch-configs`) for
+  mods that aren't in an MO2 profile. Readme note of 1.1.1 corrected: DOGMA glowsticks inherit `af_signet` (no light,
+  no particles, rank 0), so listing them changed nothing.
+
 - 1.1.1: two bugs found by the in-game test suite (`run.ps1 -Suite av`, 2026-11-26, profile `Claude Test`).
   Dropped artefacts no longer blink: the binder's 2 s refresh timer now runs only for artefacts on the ground, so the
   first update after a drop refreshes before the engine's hide check (before: hidden 10-40 ms after every drop, shown
@@ -7,7 +18,8 @@
   223). `tools/gen_sections.py` now merges only what the engine merges into system_ini (`system.ltx` include tree +
   `mod_system_*.ltx`; base GAMMA's treasure-tier file `grok_items_tier.ltx` had replaced 28 Perk-Based junk
   artefacts) and reads the unpacked vanilla configs for sections that only exist in the `.db` archives (SoC
-  artefacts, `monolith_shard`, multiplayer artefacts, DOGMA glowsticks inheriting `af_signet`). Before, 46 sections
+  artefacts, `monolith_shard`, multiplayer artefacts, DOGMA glowsticks inheriting `af_signet`, which already had no
+  light, particles or rank, so nothing changed for them). Before, 46 sections
   (42 in base GAMMA) kept their glow light / idle particles / detector tier. Reinstall over 1.1.0 with the same options.
   Tested: suite run `20261126-224954` on the 1.1.1 zip (profile `Claude Test`): 7 of 7 scenarios PASS, 0 Lua errors.
 

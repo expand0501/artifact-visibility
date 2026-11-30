@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
-  <moduleName>Artifact Visibility 1.1.1</moduleName>
+  <moduleName>Artifact Visibility 1.1.2</moduleName>
   <requiredInstallFiles>
     <folder source="00 Main\gamedata" destination="gamedata" priority="0" />
     <file source="README_EN.txt" destination="README_EN.txt" priority="0" />
@@ -20,12 +20,15 @@
               </typeDescriptor>
             </plugin>
             <plugin name="Detectors find all artefacts">
-              <description>Sets the artefact rank to 0 for all known artefacts (268 sections from G.A.M.M.A. and common addons): the game never hides them, and every detector, even the simplest, finds every artefact. No script work for these artefacts. Artefacts from mods not in the list are still kept visible by the script. MCM "Enable mod" can't hide the listed artefacts again.
+              <description>Sets the artefact rank to 0 for all known artefacts (268 sections from G.A.M.M.A. and common addons, plus 318 with the KLONDAIK option): the game never hides them, and every detector, even the simplest, finds every artefact. No script work for these artefacts. Artefacts from mods not in the list are still kept visible by the script. MCM "Enable mod" can't hide the listed artefacts again.
 
-Ставит ранг 0 всем известным артефактам (268 секций из G.A.M.M.A. и популярных аддонов): игра никогда их не скрывает, и любой детектор, даже самый простой, находит любые артефакты. Скрипт для этих артефактов ничего не делает. Артефакты из модов, которых нет в списке, по-прежнему держит видимыми скрипт. Опция MCM "Включить мод" не может снова скрыть артефакты из списка.</description>
+Ставит ранг 0 всем известным артефактам (268 секций из G.A.M.M.A. и популярных аддонов, плюс 318 с опцией KLONDAIK): игра никогда их не скрывает, и любой детектор, даже самый простой, находит любые артефакты. Скрипт для этих артефактов ничего не делает. Артефакты из модов, которых нет в списке, по-прежнему держит видимыми скрипт. Опция MCM "Включить мод" не может снова скрыть артефакты из списка.</description>
               <files>
                 <folder source="03 Detectors Find All\gamedata" destination="gamedata" priority="1" />
               </files>
+              <conditionFlags>
+                <flag name="av_rank0">On</flag>
+              </conditionFlags>
               <typeDescriptor>
                 <type name="Optional" />
               </typeDescriptor>
@@ -41,6 +44,9 @@
               <files>
                 <folder source="01 No Glow Light\gamedata" destination="gamedata" priority="1" />
               </files>
+              <conditionFlags>
+                <flag name="av_no_light">On</flag>
+              </conditionFlags>
               <typeDescriptor>
                 <type name="Optional" />
               </typeDescriptor>
@@ -52,8 +58,36 @@
               <files>
                 <folder source="02 No Particles\gamedata" destination="gamedata" priority="1" />
               </files>
+              <conditionFlags>
+                <flag name="av_no_particles">On</flag>
+              </conditionFlags>
               <typeDescriptor>
                 <type name="Optional" />
+              </typeDescriptor>
+            </plugin>
+          </plugins>
+        </group>
+        <group name="Patches" type="SelectAny">
+          <plugins order="Explicit">
+            <plugin name="KLONDAIK">
+              <description>Only if you play with the artefact mod KLONDAIK (1.4e). Adds its 318 artefact sections (108 artefacts and their container variants) to the options picked above: "No glow light", "No idle particles" and "Detectors find all artefacts". Without those options this adds nothing: KLONDAIK's artefacts are kept visible by the script anyway. Marked as recommended when the installer finds KLONDAIK's files.
+
+Только если вы играете с модом на артефакты KLONDAIK (1.4e). Добавляет его 318 секций артефактов (108 артефактов и их варианты в контейнерах) к выбранным выше опциям: "Без света", "Без частиц" и "Детекторы находят все артефакты". Без этих опций ничего не добавляет: артефакты KLONDAIK и так держит видимыми скрипт. Помечено как рекомендуемое, если установщик нашёл файлы KLONDAIK.</description>
+              <conditionFlags>
+                <flag name="av_klondaik">On</flag>
+              </conditionFlags>
+              <typeDescriptor>
+                <dependencyType>
+                  <defaultType name="Optional" />
+                  <patterns>
+                    <pattern>
+                      <dependencies operator="And">
+                        <fileDependency file="gamedata\scripts\xml_utils_klondaik.script" state="Active" />
+                      </dependencies>
+                      <type name="Recommended" />
+                    </pattern>
+                  </patterns>
+                </dependencyType>
               </typeDescriptor>
             </plugin>
           </plugins>
@@ -61,4 +95,35 @@
       </optionalFileGroups>
     </installStep>
   </installSteps>
+  <conditionalFileInstalls>
+    <patterns>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="av_klondaik" value="On" />
+          <flagDependency flag="av_no_light" value="On" />
+        </dependencies>
+        <files>
+          <folder source="04 KLONDAIK No Glow Light\gamedata" destination="gamedata" priority="1" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="av_klondaik" value="On" />
+          <flagDependency flag="av_no_particles" value="On" />
+        </dependencies>
+        <files>
+          <folder source="05 KLONDAIK No Particles\gamedata" destination="gamedata" priority="1" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="av_klondaik" value="On" />
+          <flagDependency flag="av_rank0" value="On" />
+        </dependencies>
+        <files>
+          <folder source="06 KLONDAIK Detectors Find All\gamedata" destination="gamedata" priority="1" />
+        </files>
+      </pattern>
+    </patterns>
+  </conditionalFileInstalls>
 </config>
