@@ -1,4 +1,4 @@
-Artifact Visibility 1.1.2 by Expand
+Artifact Visibility 1.1.3 by Expand
 ===================================
 
 Artefacts lying in the world are always visible, like in Shadow of Chernobyl: no detector needed to see them.
@@ -8,43 +8,38 @@ Remake of "SoC-style Artefacts (DLTX)" by MaxSpringer: one mod with installer op
 variants, covering G.A.M.M.A.'s own artefacts, junk artefacts, storyline artefacts and artefacts from other mods.
 
 Features
-- Artefacts always visible without a detector.
-- Installer (Mod Organizer 2):
-  - Detectors: "Keep detector tiers" (recommended; each detector still only finds the artefacts of its tier)
-    or "Detectors find all artefacts".
-  - "No glow light" and "No idle particles" (each optional).
-  - Patches: "KLONDAIK" adds the artefacts of the KLONDAIK mod to the options above.
-- MCM: "Enable mod" (applies immediately) and a debug log.
-- The mod never changes the game config while the game runs: the installer options are plain DLTX files,
-  and a small script keeps artefacts visible.
-- Performance: a tiny check per artefact every 2 seconds. Visible artefacts are drawn, so their glow light
-  costs some GPU time near anomaly fields: "No glow light" saves it.
+- Artefacts stay visible without a detector.
+- Installer visibility options: "Keep detector tiers" uses the MCM keeper for supported ranked artefacts.
+  "Always visible via rank 0" sets rank 0 for covered sections. Detectors still use their configured artefact lists.
+- "No glow light" and "No idle particles" are independent options. The optional KLONDAIK patch extends coverage.
+- MCM: "Enable mod" applies live. When off, ranked artefacts resume normal hiding. Rank-zero artefacts stay visible
+  in either state. "Debug log" reports the effective settings for Vaselisk and the keeper state on save load.
+- The keeper refreshes supported ranked artefacts on the ground every two seconds. The game draws visible
+  artefacts and their optional lights. "No glow light" disables that lighting.
 
 Requirements
 - Anomaly 1.5.x with modded exes (DLTX), e.g. G.A.M.M.A. Also works on the Quark engine.
 - MCM is optional (without it the mod is on and the debug log off).
 
 Install
-- Install the zip with Mod Organizer 2 and pick the options. To change them later, reinstall the mod.
-- Remove/disable the old "SoC-style Artefacts (DLTX)" mod and all of its variants and patches
+- Close Anomaly, then install the ZIP in Mod Organizer 2 and choose your options. For changes or upgrades,
+  choose Replace when MO2 asks how to reinstall. This clears files from any options you deselect. Relaunch Anomaly.
+- Disable the old "SoC-style Artefacts (DLTX)" mod and its variants and patches
   (Main, No Lights, No Particles, Junkies, BAM).
-- Can be installed or removed mid-playthrough. Installer options take effect after loading a save.
-- The option files list 268 artefact sections. If an artefact mod in the list isn't installed, the game log
-  shows a harmless "[DLTX] WARNING: Attemped to override section ..." line for each of its sections.
-- Playing with KLONDAIK? Also tick "KLONDAIK" under Patches (the installer marks it as recommended when it
-  finds KLONDAIK). It adds KLONDAIK's 318 artefact sections to "No glow light", "No idle particles" and
-  "Detectors find all artefacts". KLONDAIK's artefacts are kept visible with or without it.
-
-Settings (MCM -> Artifact Visibility)
-- Enable mod: off = the game hides artefacts again a few seconds later, until a detector finds them.
-  The installer options stay active.
-- Debug log: writes which installer options are active to the game log on every save load.
+- You can add or remove Artifact Visibility during an existing playthrough.
+- The main option files cover 268 sections. Optional artefact mods that are absent can leave harmless DLTX
+  warnings about missing sections.
+- With KLONDAIK 1.4e, choose "KLONDAIK" under Patches to cover its 318 extra sections. In MO2's Conflicts tab,
+  verify that KLONDAIK supplies mod_system_zzzzzzzzzzzzzzzzz_grok_artifacts.ltx. If the WIP GAMMA Artefact
+  Container Revamp wins that file, give KLONDAIK higher priority or disable the revamp.
 
 Bug reports
 Turn on "Debug log" in MCM, load a save, and send the [SoCArts] lines from <Anomaly folder>/appdata/logs/xray_*.log
 together with the installer options you picked.
 
 Version history
+- 1.1.3: clarified the rank-zero option and MCM behavior, added KLONDAIK load-order and MO2 Replace instructions,
+  and removed recurring engine calls for artefacts already identified as rank zero.
 - 1.1.2: new installer option "KLONDAIK" (Patches): KLONDAIK's 318 artefact sections get the light, particle and
   detector options too (before, its artefacts kept their glow, particles and detector tiers). Corrected the next
   entry: DOGMA glowsticks were never changed (they have no light, particles or detector rank of their own).

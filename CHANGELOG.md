@@ -1,5 +1,10 @@
 # Changelog - Artifact Visibility by Expand
 
+- 1.1.3: renamed the rank-zero installer option to "Always visible via rank 0" and clarified how rank,
+  detector lists and the MCM switch affect visibility. Added KLONDAIK's shared-file priority requirement
+  and MO2 Replace and restart instructions. Cache the engine rank per binder so rank-zero artefacts skip
+  recurring engine calls and ranked items retain their first-update refresh after a drop.
+
 - 1.1.2: new installer option "KLONDAIK" (group "Patches") for the artefact mod KLONDAIK 1.4e: three extra DLTX files
   (`04`-`06 KLONDAIK ...`) with its 318 artefact sections (108 artefacts, all with glow light and idle particles, 70
   with a detector rank; 210 container variants with idle particles), installed by FOMOD conditions only next to the

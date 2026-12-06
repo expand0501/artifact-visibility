@@ -2,17 +2,17 @@
 
 Goal: remake of "SoC-style Artefacts (DLTX)" v0.3 by MaxSpringer (archive: `D:\Gamma Files\Mods Archive\
 SoCStyleArtefactsv0.3DLTX.rar`, all variants + readme) as one mod. Artefacts on the ground are always visible without
-a detector. Since 1.1.0, glow light, idle particles and "detectors find all artefacts" are FOMOD installer options
+a detector. Since 1.1.0, glow light, idle particles and the rank-zero visibility mode are FOMOD installer options
 (static DLTX files); the script only keeps artefacts visible. Shipped readmes: `src/README_EN.txt`,
 `src/README_RU.txt` (cp1251).
 
 ## Files (FOMOD layout since 1.1.0)
-- `src/fomod/info.xml`, `src/fomod/ModuleConfig.xml`: installer. Group "Detectors" (SelectExactlyOne: "Keep detector
-  tiers" = no files, recommended / "Detectors find all artefacts" = `03`), group "Look" (SelectAny: `01`, `02`),
+- `src/fomod/info.xml`, `src/fomod/ModuleConfig.xml`: installer. Group "Visibility" (SelectExactlyOne: "Keep detector
+  tiers" = no files, recommended / "Always visible via rank 0" = `03`), group "Look" (SelectAny: `01`, `02`),
   group "Patches" (SelectAny: "KLONDAIK" = flag only; `04`-`06` via `conditionalFileInstalls`, since 1.1.2).
 - `src/00 Main/gamedata/scripts/socart_main.script`: binder visibility keeper + MCM reading (log tag `[SoCArts]`).
-- `src/00 Main/gamedata/scripts/socart_mcm.script`: MCM menu (id `socart`): `enabled`, `debug`. Defaults must match
-  `DEFAULTS` in the main script.
+- `src/00 Main/gamedata/scripts/socart_mcm.script`: MCM menu (id `socart`): `enabled`, `debug`. Reads `DEFAULTS` from the main script through
+  `get_default`.
 - `src/00 Main/gamedata/configs/text/{eng,rus}/ui_st_socart_mcm.xml`: MCM strings (rus = Windows-1251).
 - `src/04 KLONDAIK No Glow Light`, `src/05 KLONDAIK No Particles`, `src/06 KLONDAIK Detectors Find All` (since
   1.1.2): `mod_system_zzzzzzzzzzzzzzzzzz_socart_klondaik_<option>.ltx`, KLONDAIK 1.4e's 318 extra sections. Group
@@ -29,7 +29,7 @@ a detector. Since 1.1.0, glow light, idle particles and "detectors find all arte
   edit by hand**: `tools/gen_sections.py` (not shipped). Regenerate when GAMMA or an artefact mod adds sections:
   `python -I tools/gen_sections.py --gamma F:/GAMMA --profile "G.A.M.M.A" --profile "<active profile>"
   --out <scratchpad>/sections.json --write-src src`. The section count also appears in the FOMOD description of
-  "Detectors find all artefacts" (update it by hand).
+  "Always visible via rank 0" (update it by hand).
 
 ## Version
 `mod.json` `versionFiles`: both readme titles (+ history by hand), script header, both MCM text files (comment line),
@@ -43,8 +43,8 @@ Any future idea that needs engine-state writes must be asked first (workspace CL
 - Engine (xray-monolith and Quark `src/xrGame/Artefact.cpp`, same code): `CArtefact::Load` reads `af_rank`,
   `lights_enabled` (+ `trail_light_color/range` only when true) and `particles` from `pSettings` every time an
   artefact object comes online. `SArtefactDetectorsSupport::UpdateOnFrame` hides a visible artefact 5 s after the last
-  `SetVisible` when `af_rank != 0`; with 0 it is never hidden. `CCustomDetector` skips artefacts with
-  `af_rank > detector af_rank`, so rank 0 also removes detector tier limits. Detector support exists only when
+  `SetVisible` when `af_rank != 0`; with 0 it is never hidden. `CAfList::feel_touch_contact` requires a detector section-list entry and a rank within the
+  detector threshold. Rank 0 passes the rank check. The installer preserves detector section lists. Detector support exists only when
   `can_be_controlled` is true (`CArtefact::net_Spawn`).
 - Lua API of `CArtefact` (both engines): only `SwitchVisibility`, `GetAfRank`, `FollowByPath`, `ActivateArtefact`,
   `CanBeActivated` and some fields. No light or idle-particle switch. `game_object:stop_particles` only stops
@@ -58,7 +58,8 @@ Any future idea that needs engine-state writes must be asked first (workspace CL
   `CGameObject::shedule_Update` calls the script binder before `UpdateOnFrame` (hide check) in the same tick.
   Never call it in binder `net_spawn`: `CPhysicItem::net_Spawn` sets visible only after the binder's net_spawn, so
   the artefact is still invisible there (show particles + sound, second StartLights). All sections found use
-  `item_artefact.bind` (2026-11-14, again 268 of 268 on 2026-11-26), so no rank-0 fallback is needed for tier mode.
+  `item_artefact.bind` (2026-11-14, again 268 of 268 on 2026-11-26). The binder caches the rank from the engine
+  when first needed. The engine loads rank once per artefact object. Rank-zero items bypass the clock and refresh.
 - DLTX (xray-monolith `src/xrCore/Xr_ini.cpp`): overrides must use `![sec]` (merges keys, override wins per key;
   missing section = warning only). A plain duplicate `[sec]` is a fatal "Duplicate section" crash. Mod files of one
   root file load alphabetically, later override wins: our `zzzzzzzzzzzzzzzzzz` (18 z) sorts after GAMMA's
@@ -86,6 +87,10 @@ Any future idea that needs engine-state writes must be asked first (workspace CL
 - `G.A.M.M.A` (base 0.9.5): old mod disabled; nothing to change.
 
 ## Tests
+1.1.3 local validation: mod-check and ALAO, all 16 FOMOD combinations and ZIP comparison against source.
+A LuaJIT 2.0 fixture executed the packaged scripts with engine stubs and checked ranked drops, live settings,
+new binders, nil casts and the rank-zero fast path. The updated in-game runner has yet to run on 1.1.3.
+
 In-game suite `run.ps1 -Suite av` (7 scenarios, one launch; plan, proofs and what stays manual in `tests.md`).
 First runs 2026-11-26 on 1.1.0 (profile `Claude Test`, save `claude_test`; run by the coordinating session):
 - `20261126-164440` (`basics`): 21 PASS checks, 4 FAIL = installer files missed 46 sections (fixed in 1.1.1, below).
@@ -112,7 +117,7 @@ artefacts hidden (1.1.0: 4 of 4); `basics`: `*_all` and `*_file_covers` PASS (no
   against run `20261126-164440`). Files regenerated from `G.A.M.M.A` (252), `Claude Test` (268), `v31.1 - radiation
   rework` (268): 268 sections; `hide_bloodsucjer` dropped (not in system_ini).
 
-## KLONDAIK 1.4e (checked 2026-11-30, archive only; not installed in any profile)
+## KLONDAIK 1.4e (archive reference)
 - Script: compatible (**verified** by reading). KLONDAIK's `zz_item_artefact.script` (and the Variationizer variants'
   `zz_item_artefact_var.script`) replace `artefact_binder.update` at file load; we wrap in `on_game_start`, so we wrap
   theirs. They never call `SwitchVisibility` or touch `af_rank`. All 579 sections with KLONDAIK use `item_artefact.bind`.
@@ -120,7 +125,9 @@ artefacts hidden (1.1.0: 4 of 4); `basics`: `*_all` and `*_file_covers` PASS (no
   defines 318 new artefact sections: 108 base (all lit + particles, 70 rank != 0), 210 `*_af_aac/aam/iam` container
   variants (particles, rank 0). Ours (18 z) still loads after, so the 25 ranks it changes stay overridden by `03`.
   Replacing GAMMA's file drops 6 sections we list (`af_monolith_af_*`, `af_tlf_prometheus_af_*`): harmless warnings.
-  `KlondaikNewBalance` variant: same sections and same light/particle/rank values.
+  `KlondaikNewBalance` variant: same sections and same light/particle/rank values. The WIP GAMMA Artefact Container
+  Revamp also ships this path. It wins in `v34 - fatal error mod setup` before adding KLONDAIK. For the patch to
+  apply, KLONDAIK must win the file in MO2. The FOMOD script probe checks for the presence of KLONDAIK.
 - Not tested in game.
 
 ## DOGMA glowsticks
@@ -133,4 +140,4 @@ they lost glow; corrected in 1.1.2.
 - 1.1.1 passed the automatic suite (see Tests); not checked by eye yet: light / particles gone on the 46 newly listed artefacts (e.g. af_atom,
   af_sun, af_ameba_mica), no blink when dropping an artefact.
 - Tier mode: check that low detectors ignore high-tier artefacts (by hand).
-- GAMMA `dev2` (0.9.6) artefact sections not checked against the list.
+- The local GAMMA `dev2` mirror passed static section coverage in the 1.1.2 review. In-game testing remains open.

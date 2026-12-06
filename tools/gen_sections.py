@@ -196,7 +196,7 @@ OPTIONS = [
     ("02 No Particles", "no_particles", "particles =",
      "No idle particles: empty value, the engine loads no idle particle effect for these artefacts."),
     ("03 Detectors Find All", "rank0", "af_rank = 0",
-     "Detectors find all artefacts: rank 0 = the engine never hides the artefact and every detector finds it."),
+     "Always visible via rank 0: the engine keeps these artefacts visible. Detector section lists stay intact."),
 ]
 
 

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
-  <moduleName>Artifact Visibility 1.1.2</moduleName>
+  <moduleName>Artifact Visibility 1.1.3</moduleName>
   <requiredInstallFiles>
     <folder source="00 Main\gamedata" destination="gamedata" priority="0" />
     <file source="README_EN.txt" destination="README_EN.txt" priority="0" />
@@ -9,20 +9,20 @@
   <installSteps order="Explicit">
     <installStep name="Artifact Visibility">
       <optionalFileGroups order="Explicit">
-        <group name="Detectors" type="SelectExactlyOne">
+        <group name="Visibility" type="SelectExactlyOne">
           <plugins order="Explicit">
             <plugin name="Keep detector tiers (recommended)">
-              <description>Artefacts stay visible to the eye, and each detector still only finds the artefacts of its tier, as in normal G.A.M.M.A. A small script keeps artefacts from any mod visible; it can be switched off live in MCM ("Enable mod"). Costs a tiny check per artefact every 2 seconds.
+              <description>The game keeps its configured detector lists and artefact ranks. With the visibility keeper enabled in MCM, supported ranked artefacts on the ground stay visible. The keeper refreshes them every two seconds.
 
-Артефакты видны глазом, а каждый детектор по-прежнему находит только артефакты своего уровня, как в обычной G.A.M.M.A. Небольшой скрипт держит видимыми артефакты из любых модов; его можно выключить прямо в игре в MCM ("Включить мод"). Стоит крошечной проверки на артефакт раз в 2 секунды.</description>
+Детекторы сохраняют свои списки, а артефакты сохраняют свои ранги. Если включить мод в MCM, скрипт обновляет видимость артефактов на земле раз в две секунды. Для этого артефакты должны использовать стандартный обработчик.</description>
               <typeDescriptor>
                 <type name="Recommended" />
               </typeDescriptor>
             </plugin>
-            <plugin name="Detectors find all artefacts">
-              <description>Sets the artefact rank to 0 for all known artefacts (268 sections from G.A.M.M.A. and common addons, plus 318 with the KLONDAIK option): the game never hides them, and every detector, even the simplest, finds every artefact. No script work for these artefacts. Artefacts from mods not in the list are still kept visible by the script. MCM "Enable mod" can't hide the listed artefacts again.
+            <plugin name="Always visible via rank 0">
+              <description>The game keeps covered artefacts visible in either state of the MCM switch. This option sets their rank to 0 (268 sections, plus 318 with the KLONDAIK patch). A detector still needs an entry for that artefact in its configured list. The MCM switch still controls visibility for other supported ranked artefacts.
 
-Ставит ранг 0 всем известным артефактам (268 секций из G.A.M.M.A. и популярных аддонов, плюс 318 с опцией KLONDAIK): игра никогда их не скрывает, и любой детектор, даже самый простой, находит любые артефакты. Скрипт для этих артефактов ничего не делает. Артефакты из модов, которых нет в списке, по-прежнему держит видимыми скрипт. Опция MCM "Включить мод" не может снова скрыть артефакты из списка.</description>
+Игра оставляет артефакты из списка видимыми при любом положении переключателя MCM. Эта опция ставит им ранг 0 (268 секций и ещё 318 с патчем KLONDAIK). Детектор по-прежнему должен иметь артефакт в своём списке. Переключатель MCM по-прежнему управляет видимостью остальных поддерживаемых артефактов с рангом выше нуля.</description>
               <files>
                 <folder source="03 Detectors Find All\gamedata" destination="gamedata" priority="1" />
               </files>
@@ -70,9 +70,9 @@
         <group name="Patches" type="SelectAny">
           <plugins order="Explicit">
             <plugin name="KLONDAIK">
-              <description>Only if you play with the artefact mod KLONDAIK (1.4e). Adds its 318 artefact sections (108 artefacts and their container variants) to the options picked above: "No glow light", "No idle particles" and "Detectors find all artefacts". Without those options this adds nothing: KLONDAIK's artefacts are kept visible by the script anyway. Marked as recommended when the installer finds KLONDAIK's files.
+              <description>Adds KLONDAIK 1.4e's 318 sections to the light, particle and rank 0 options you select. In MO2's Conflicts tab, verify that KLONDAIK wins mod_system_zzzzzzzzzzzzzzzzz_grok_artifacts.ltx. If the WIP GAMMA Artefact Container Revamp wins it, give KLONDAIK higher priority or disable the revamp. The recommendation is based on the presence of a KLONDAIK script.
 
-Только если вы играете с модом на артефакты KLONDAIK (1.4e). Добавляет его 318 секций артефактов (108 артефактов и их варианты в контейнерах) к выбранным выше опциям: "Без света", "Без частиц" и "Детекторы находят все артефакты". Без этих опций ничего не добавляет: артефакты KLONDAIK и так держит видимыми скрипт. Помечено как рекомендуемое, если установщик нашёл файлы KLONDAIK.</description>
+Добавляет 318 секций KLONDAIK 1.4e к выбранным опциям свечения, частиц и ранга 0. На вкладке «Конфликты» в MO2 проверьте, что файл mod_system_zzzzzzzzzzzzzzzzz_grok_artifacts.ltx берётся из KLONDAIK. Если файл берётся из WIP GAMMA Artefact Container Revamp, повысьте приоритет KLONDAIK или отключите переработку контейнеров. Рекомендация основана на наличии скрипта KLONDAIK.</description>
               <conditionFlags>
                 <flag name="av_klondaik">On</flag>
               </conditionFlags>

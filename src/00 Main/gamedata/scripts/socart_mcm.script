@@ -1,6 +1,5 @@
 -- MCM menu for Artifact Visibility by Expand
--- Defaults must match DEFAULTS in socart_main.script (used when MCM is not installed).
--- Both options apply live. Glow light, particles and detector tiers are installer options (DLTX files).
+-- Visibility applies live. Debug output is written at game start and on save load.
 function on_mcm_load()
 	return {
 		id = "socart", sh = true, gr = {
@@ -9,10 +8,10 @@ function on_mcm_load()
 			{ id = "install_note", type = "desc", text = "ui_mcm_socart_install_note", clr = {255, 230, 200, 120} },
 
 			{ id = "hdr_main", type = "title", text = "ui_mcm_socart_hdr_main", align = "l", clr = {255, 200, 200, 200} },
-			{ id = "enabled", type = "check", val = 1, def = true },
+			{ id = "enabled", type = "check", val = 1, def = socart_main.get_default("enabled") },
 
 			{ id = "hdr_debug", type = "title", text = "ui_mcm_socart_hdr_debug", align = "l", clr = {255, 200, 200, 200} },
-			{ id = "debug", type = "check", val = 1, def = false },
+			{ id = "debug", type = "check", val = 1, def = socart_main.get_default("debug") },
 		}
 	}
 end
